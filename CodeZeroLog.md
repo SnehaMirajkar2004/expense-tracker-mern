@@ -34,3 +34,7 @@ Potential surprises: parseInt accepts numeric prefixes, so values such as page=2
 ## Task 3: Add tests
 - Prompt: Add Jest and Supertest tests to the existing test file for: limit above 100 being capped, page beyond the last page returning an empty list, an expense dated on the last day of a month appearing in that month's filter, and the new sorting parameters. Don't change existing tests.
 - Code0 produced: Added three tests to server/tests/expense.test.js
+
+## Task 4: Review for bugs
+- Prompt:
+- Code0 producted: 

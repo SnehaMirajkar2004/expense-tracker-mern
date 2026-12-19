@@ -73,6 +73,18 @@ describe('GET /api/expenses', () => {
     expect(res.body.data).toHaveLength(2);
   });
 
+  it('filters year 0099 without treating it as 1999', async () => {
+    const year0099 = new Date(0);
+    year0099.setUTCFullYear(99, 2, 15);
+    await Expense.create([
+      { ...valid, title: 'Year 0099', date: year0099 },
+      { ...valid, title: 'Year 1999', date: '1999-03-15' },
+    ]);
+
+    const res = await request(app).get('/api/expenses?month=0099-03');
+    expect(res.body.data.map((expense) => expense.title)).toEqual(['Year 0099']);
+  });
+
   it('rejects a bad month format', async () => {
     const res = await request(app).get('/api/expenses?month=March');
     expect(res.status).toBe(400);

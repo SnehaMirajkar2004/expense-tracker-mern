@@ -18,7 +18,11 @@ const monthRange = (month) => {
     throw new AppError('month must be in YYYY-MM format', 400);
   }
   const [year, m] = month.split('-').map(Number);
-  return { $gte: new Date(Date.UTC(year, m - 1, 1)), $lt: new Date(Date.UTC(year, m, 1)) };
+  const start = new Date(0);
+  start.setUTCFullYear(year, m - 1, 1);
+  const end = new Date(0);
+  end.setUTCFullYear(year, m, 1);
+  return { $gte: start, $lt: end };
 };
 
 const checkId = (id) => {
