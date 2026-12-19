@@ -144,14 +144,6 @@ npm test
 
 The tests start an in-memory MongoDB, so your real data is not touched. The first run downloads it and needs an internet connection.
 
-## Screenshots
-
-> TODO: save screenshots in a `docs/` folder and update these links.
-
-![Main page](docs/main.png)
-![Validation errors](docs/validation.png)
-![Filters and summary](docs/filters.png)
-![Empty state](docs/empty.png)
 
 ## Testing and debugging
 
