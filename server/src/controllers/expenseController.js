@@ -35,6 +35,15 @@ exports.createExpense = wrap(async (req, res) => {
 
 exports.getExpenses = wrap(async (req, res) => {
   const { category, month } = req.query;
+  const sortBy = req.query.sortBy === undefined ? 'date' : req.query.sortBy;
+  const order = req.query.order === undefined ? 'desc' : req.query.order;
+  if (!['date', 'amount'].includes(sortBy)) {
+    throw new AppError('sortBy must be date or amount', 400);
+  }
+  if (!['asc', 'desc'].includes(order)) {
+    throw new AppError('order must be asc or desc', 400);
+  }
+  const direction = order === 'asc' ? 1 : -1;
   const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
   const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 10, 1), 100);
 
@@ -42,8 +51,12 @@ exports.getExpenses = wrap(async (req, res) => {
   if (category) filter.category = category;
   if (month) filter.date = monthRange(month);
 
+  const sort = {
+    [sortBy]: direction,
+    ...(sortBy === 'date' ? { createdAt: -1 } : { date: -1, createdAt: -1 }),
+  };
   const [items, total] = await Promise.all([
-    Expense.find(filter).sort({ date: -1, createdAt: -1 }).skip((page - 1) * limit).limit(limit),
+    Expense.find(filter).sort(sort).skip((page - 1) * limit).limit(limit),
     Expense.countDocuments(filter),
   ]);
 

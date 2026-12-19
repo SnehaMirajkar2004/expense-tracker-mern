@@ -83,6 +83,25 @@ describe('GET /api/expenses', () => {
     expect(res.body.data).toHaveLength(1);
     expect(res.body.pagination).toMatchObject({ page: 2, total: 3, pages: 2 });
   });
+
+  it('sorts by date or amount in either direction and defaults to newest first', async () => {
+    const newest = await request(app).get('/api/expenses');
+    expect(newest.body.data.map((expense) => expense.title)).toEqual(['Rent', 'Bus', 'Lunch']);
+
+    const oldest = await request(app).get('/api/expenses?sortBy=date&order=asc');
+    expect(oldest.body.data.map((expense) => expense.title)).toEqual(['Lunch', 'Bus', 'Rent']);
+
+    const lowest = await request(app).get('/api/expenses?sortBy=amount&order=asc');
+    expect(lowest.body.data.map((expense) => expense.title)).toEqual(['Bus', 'Lunch', 'Rent']);
+
+    const highest = await request(app).get('/api/expenses?sortBy=amount&order=desc');
+    expect(highest.body.data.map((expense) => expense.title)).toEqual(['Rent', 'Lunch', 'Bus']);
+  });
+
+  it('rejects invalid sorting parameters', async () => {
+    expect((await request(app).get('/api/expenses?sortBy=title')).status).toBe(400);
+    expect((await request(app).get('/api/expenses?order=sideways')).status).toBe(400);
+  });
 });
 
 describe('GET/PUT/DELETE /api/expenses/:id', () => {

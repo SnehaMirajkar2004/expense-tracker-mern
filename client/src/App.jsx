@@ -10,6 +10,7 @@ export default function App() {
   const [summary, setSummary] = useState(null);
   const [pagination, setPagination] = useState({ page: 1, pages: 1 });
   const [filters, setFilters] = useState({ category: '', month: '' });
+  const [sort, setSort] = useState({ sortBy: 'date', order: 'desc' });
   const [page, setPage] = useState(1);
   const [editing, setEditing] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -21,7 +22,7 @@ export default function App() {
     setError('');
     try {
       const [list, sum] = await Promise.all([
-        api.getExpenses({ ...filters, page, limit: 8 }),
+        api.getExpenses({ ...filters, ...sort, page, limit: 8 }),
         api.getSummary({ month: filters.month }),
       ]);
       setExpenses(list.data);
@@ -32,7 +33,7 @@ export default function App() {
     } finally {
       setLoading(false);
     }
-  }, [filters, page]);
+  }, [filters, page, sort]);
 
   useEffect(() => {
     load();
@@ -40,6 +41,12 @@ export default function App() {
 
   const changeFilters = (next) => {
     setFilters(next);
+    setPage(1);
+  };
+
+  const changeSort = (value) => {
+    const [sortBy, order] = value.split('-');
+    setSort({ sortBy, order });
     setPage(1);
   };
 
@@ -102,6 +109,8 @@ export default function App() {
             expenses={expenses}
             loading={loading}
             pagination={pagination}
+            sort={sort}
+            onSort={changeSort}
             onPage={setPage}
             onEdit={setEditing}
             onDelete={remove}
