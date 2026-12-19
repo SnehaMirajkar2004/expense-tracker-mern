@@ -36,5 +36,10 @@ Potential surprises: parseInt accepts numeric prefixes, so values such as page=2
 - Code0 produced: Added three tests to server/tests/expense.test.js
 
 ## Task 4: Review for bugs
-- Prompt:
-- Code0 producted: 
+- Prompt:Review the monthRange function and date handling for time zone problems, and check what happens when amount is sent as a string like "abc". For each issue, give a failing example request and a minimal fix. Don't rewrite things that work.
+- Code0 producted: Reviewed the functions and made minimal changes for the fix after approval
+
+
+## Task 5: Refactor
+- Prompt: Move the validation logic from ExpenseForm.jsx into a separate helper file. Keep the component's behavior identical and show what changed.
+- Code0 produced: Moved the form’s validation logic into client/src/components/validateExpenseForm.js.

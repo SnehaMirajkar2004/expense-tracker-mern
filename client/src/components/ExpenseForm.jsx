@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import validateExpenseForm from './validateExpenseForm.js';
 
 export const CATEGORIES = ['Food', 'Travel', 'Bills', 'Shopping', 'Other'];
 
@@ -33,18 +34,9 @@ export default function ExpenseForm({ editing, onSubmit, onCancel, serverErrors 
 
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const validate = () => {
-    const e = {};
-    if (!form.title.trim()) e.title = 'Enter a title';
-    else if (form.title.length > 100) e.title = 'Title must be 100 characters or fewer';
-    if (!form.amount || Number(form.amount) <= 0) e.amount = 'Enter an amount greater than 0';
-    if (!form.date) e.date = 'Pick a date';
-    return e;
-  };
-
   const submit = async (e) => {
     e.preventDefault();
-    const found = validate();
+    const found = validateExpenseForm(form);
     setErrors(found);
     if (Object.keys(found).length) return;
 
