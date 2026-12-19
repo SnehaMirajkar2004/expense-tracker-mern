@@ -84,6 +84,26 @@ describe('GET /api/expenses', () => {
     expect(res.body.pagination).toMatchObject({ page: 2, total: 3, pages: 2 });
   });
 
+  it('caps the limit at 100', async () => {
+    const res = await request(app).get('/api/expenses?limit=101');
+    expect(res.body.pagination.limit).toBe(100);
+    expect(res.body.data).toHaveLength(3);
+  });
+
+  it('returns an empty list for a page beyond the last page', async () => {
+    const res = await request(app).get('/api/expenses?limit=2&page=3');
+    expect(res.body.data).toEqual([]);
+    expect(res.body.pagination).toMatchObject({ page: 3, total: 3, pages: 2 });
+  });
+
+  it('includes an expense from the last day of the month in that month filter', async () => {
+    await Expense.create({ ...valid, title: 'Month end', date: '2026-03-31' });
+    const res = await request(app).get('/api/expenses?month=2026-03');
+    expect(res.body.data.map((expense) => expense.title)).toEqual(
+      expect.arrayContaining(['Lunch', 'Bus', 'Month end'])
+    );
+  });
+
   it('sorts by date or amount in either direction and defaults to newest first', async () => {
     const newest = await request(app).get('/api/expenses');
     expect(newest.body.data.map((expense) => expense.title)).toEqual(['Rent', 'Bus', 'Lunch']);

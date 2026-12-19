@@ -29,4 +29,8 @@ Potential surprises: parseInt accepts numeric prefixes, so values such as page=2
 
 ## Task 2: Add sorting
 - Prompt: Add optional "sortBy" (date or amount) and "order" (asc or desc) query parameters to GET /api/expenses. Default to newest date first. Return 400 for invalid values. Then add a sort dropdown to the React list that uses them. Keep changes minimal and explain each one.
-- Code0 produced: <what it created or said>
+- Code0 produced: Added sort by option to expense list
+
+## Task 3: Add tests
+- Prompt: Add Jest and Supertest tests to the existing test file for: limit above 100 being capped, page beyond the last page returning an empty list, an expense dated on the last day of a month appearing in that month's filter, and the new sorting parameters. Don't change existing tests.
+- Code0 produced: Added three tests to server/tests/expense.test.js
