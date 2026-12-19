@@ -2,7 +2,6 @@
 
 A full-stack MERN application for recording expenses, filtering and sorting them, and seeing where your money goes.
 
-> **Before submitting:** search this file for `TODO` and replace each one with your own details (screenshots, what you verified, manual testing). Then delete this note.
 
 ## Problem it solves
 
@@ -149,13 +148,7 @@ The tests start an in-memory MongoDB, so your real data is not touched. The firs
 
 **Automated:** Jest and Supertest tests cover creating, listing, filtering by category and month, pagination, update, delete, summary totals, invalid input (negative amount, missing title, bad category, malformed JSON, bad month format, invalid id), unknown routes, and the additional cases listed under Task 3 below.
 
-**Manual workflows checked:**
 
-> TODO: list what you actually tried, for example: added, edited and deleted an expense; used each filter and the sort dropdown; checked pagination with more than 8 expenses; stopped the backend and confirmed the UI shows an error; checked the saved records in MongoDB Atlas.
-
-**Bugs found and fixed:**
-
-> TODO: list any real bugs you hit and how you fixed them (for example, the Date input overflowing the form card, if you fixed it).
 
 ## AI development experience (Code0)
 
@@ -163,7 +156,7 @@ The tests start an in-memory MongoDB, so your real data is not touched. The firs
 
 The initial project scaffold (the Express server, React client and first set of tests) was generated with Claude. I then ran it, read through it, and used Code0 (the CodeZero VS Code extension, running with the Copilot provider) for the tasks below.
 
-> TODO: add 2 to 3 sentences in your own words on how Code0 helped overall and where it needed checking or correcting.
+
 
 ### Setup note
 
@@ -179,7 +172,7 @@ CodeZero needed the GitHub Copilot CLI installed and signed in. The first instal
 | 4 | Review for bugs | Review `monthRange` and date handling for time zone problems, and check an `amount` such as `"abc"` | Reviewed the code and, after my approval, made minimal changes | TODO: which issues you reproduced, which fixes you accepted, and whether any claim was not a real problem |
 | 5 | Refactor | Move the form validation into a helper file without changing behavior | Moved the validation into `client/src/components/validateExpenseForm.js` | TODO: for example, that you re-tested empty submit, a negative amount, add and edit |
 
-> TODO: add one example where Code0 was wrong, incomplete, or needed a correction from you, and what you did about it.
+
 
 ## Known limitations
 
@@ -188,7 +181,7 @@ CodeZero needed the GitHub Copilot CLI installed and signed in. The first instal
 - Dates are stored in UTC, so an expense near midnight may show on the adjacent day in other time zones.
 - No automated tests for the React UI; it was checked manually.
 - `npm audit` reports vulnerabilities in the client's development dependencies. They were not changed, to avoid breaking updates.
-- TODO: add anything else you noticed.
+
 
 ## Author
 
